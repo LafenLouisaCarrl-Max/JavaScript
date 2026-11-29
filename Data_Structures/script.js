@@ -65,3 +65,4 @@ console.log(i, j, k)
 
 
 // I will be continuing this later!!
+// I will now be doing projects in JS. just projects.
