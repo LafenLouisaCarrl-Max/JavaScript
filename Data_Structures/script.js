@@ -52,9 +52,9 @@ const restaurant = {
 
 // Destructuring Arrays
 const arr = [2, 4, 6]
-let [x, y, z] = arr // it assigns each element in the array to each letter respectively
-[x, y] = arr  // gets only the first two elements in the array 
-([x, , z] = arr); // skips the second element
+let ([x, y, z]) = arr // it assigns each element in the array to each letter respectively
+([x, y]) = arr  // gets only the first two elements in the array 
+//([x, , z] = arr); // skips the second element
 
 const [start, mainer] = restaurant.order(2, 0) // this destructures the 3rd and 1st elemets of the starterMenu and mainMenu respectively into start and mainer
 console.log(start, mainer)
@@ -64,5 +64,13 @@ let [i, , [j, k]] = ar
 console.log(i, j, k)
 
 
-// I will be continuing this later!!
-// I will now be doing projects in JS. just projects.
+
+
+// Destructuring objects
+
+// use curly brackets instead
+const {name, openingHours, categories} = restaurant
+console.log(name,openingHours, categories)
+// to rename the content of the object
+const{name: restaurantName, openingHours: hours, categories: tag} = restaurant
+console.log(restaurantName, hours, tag)
