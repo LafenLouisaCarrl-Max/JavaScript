@@ -74,3 +74,6 @@ console.log(name,openingHours, categories)
 // to rename the content of the object
 const{name: restaurantName, openingHours: hours, categories: tag} = restaurant
 console.log(restaurantName, hours, tag)
+// destructuring an object 
+// this is useful when data is being collected from a database
+// you can easily assign empty objects
