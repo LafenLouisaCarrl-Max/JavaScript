@@ -77,7 +77,3 @@ console.log(restaurantName, hours, tag)
 // destructuring an object 
 // this is useful when data is being collected from a database
 // you can easily assign empty objects
-// I will be doing a project tomorrow
-// sdhbjsdfgyaedjadbk
-//sdhsjdgfgysufgwfshe
-//sdbchjsdgidsgciw
