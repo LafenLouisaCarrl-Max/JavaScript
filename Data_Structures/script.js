@@ -47,21 +47,43 @@ const restaurant = {
       close: 24,
     },
   },
+
+  orderDelivery: function({Myname, starter, maincourse, time, address}){
+    console.log(`Order received! From ${Myname} for ${this.starterMenu[starter]} and ${this.mainMenu[maincourse]} will be delivered to ${address} at ${time}`)
+  },
+
+  orderPasta: function(ing1, ing2, ing3){
+    console.log(`Here is your delicios pasta with ${ing1}, ${ing2} and ${ing3}`)
+  }
 };
+// destructuring objects
+const mainChoice = prompt('Enter the number of the main meal you want')
+restaurant.orderDelivery({
+  Myname: prompt('Enter your name'),
+  starter: prompt('Enter the number of the starter meal you want'),
+  maincourse : mainChoice,
+  time: prompt('Enter the time'),
+  address: prompt('Enter your location')
+})
 
 
-// Destructuring Arrays
-const arr = [2, 4, 6]
-let ([x, y, z]) = arr // it assigns each element in the array to each letter respectively
-([x, y]) = arr  // gets only the first two elements in the array 
-//([x, , z] = arr); // skips the second element
 
-const [start, mainer] = restaurant.order(2, 0) // this destructures the 3rd and 1st elemets of the starterMenu and mainMenu respectively into start and mainer
-console.log(start, mainer)
-// Nested destructuring 
-const ar = [2, 4, [1, 5]]
-let [i, , [j, k]] = ar
-console.log(i, j, k)
+const myOrder = restaurant.order(1, 1)
+console.log(myOrder)
+
+
+// // Destructuring Arrays
+// const arr = [2, 4, 6]
+// let ([x, y, z]) = arr // it assigns each element in the array to each letter respectively
+// ([x, y]) = arr  // gets only the first two elements in the array 
+// //([x, , z] = arr); // skips the second element
+
+// const [start, mainer] = restaurant.order(2, 0) // this destructures the 3rd and 1st elemets of the starterMenu and mainMenu respectively into start and mainer
+// console.log(start, mainer)
+// // Nested destructuring 
+// const ar = [2, 4, [1, 5]]
+// let [i, , [j, k]] = ar
+// console.log(i, j, k)
 
 
 
@@ -77,3 +99,32 @@ console.log(restaurantName, hours, tag)
 // destructuring an object 
 // this is useful when data is being collected from a database
 // you can easily assign empty objects
+
+
+// spread operator
+// used to join arrays together
+
+const arr = [7, 8, 9, 10]
+const badArr = [1, 2, arr[0], arr[1], arr[2], arr[3]]
+console.log(badArr)
+const goodArr = [1, 2, ...arr]
+console.log(goodArr)
+
+const menu = [...restaurant.starterMenu, ...restaurant.mainMenu]
+console.log(menu)
+
+// spread operators work on iterables: arrars, strings, maps, sets. Not objects
+const str = 'jonas'
+const letters = [...str, ' ', 'S']
+console.log(letters)
+console.log(...str)
+// They cannot be included in liberals
+
+const ingredients = [
+  prompt('enter the fisrt ingredient'),
+  prompt('enter the next ingredient'),
+  prompt('enter the last ingredient')
+]
+if(mainChoice === '1'){
+  restaurant.orderPasta(...ingredients)
+}
