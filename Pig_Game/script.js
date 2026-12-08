@@ -110,3 +110,5 @@ document.addEventListener('keydown', function(event){
         closeInstruction()
     }
 })
+
+// solving this same problem using c++
